@@ -33,12 +33,15 @@ public class AccountProfilePage {
 
     @Step("Нажать Логотип")
     public void clickLogoBurger() {
-        driver.findElement(logoBurger).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(logoBurger)).click();
     }
     @Step("Нажать Конструктор")
     public void clickConstructButton() {
-        driver.findElement(constructButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(constructButton)).click();
     }
+
     @Step("Нажать Выход")
     public void clickExitButton() {
         WebElement element = driver.findElement(exitButton);
