@@ -1,10 +1,7 @@
 package pageobjects;
 
 import io.qameta.allure.Step;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -53,10 +50,6 @@ public class MainPage {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(bunTab));
         driver.findElement(bunTab).click();
-
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.attributeContains(bunTab, "class", "current"));
-
     }
 
     @Step("Открыть вкладку Соусы")
@@ -64,10 +57,6 @@ public class MainPage {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(sauceTab));
         driver.findElement(sauceTab).click();
-
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.attributeContains(sauceTab, "class", "current"));
-
     }
 
     @Step("Открыть вкладку Начинки")
@@ -75,10 +64,32 @@ public class MainPage {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(fillingTab));
         driver.findElement(fillingTab).click();
+    }
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.attributeContains(fillingTab, "class", "current"));
+    @Step("Проверить, что вкладка Начинки активна")
+    public boolean isFillingTabSelected() {
+        return checkTabIsOpened(fillingTab);
+    }
 
+    @Step("Проверить, что вкладка Соусы активна")
+    public boolean isSaucesTabSelected() {
+        return checkTabIsOpened(sauceTab);
+    }
+
+    @Step("Проверить, что вкладка Булки активна")
+    public boolean isBunsTabSelected() {
+        return checkTabIsOpened(bunTab);
+    }
+
+    @Step("Проверить, что вкладка активна")
+    public boolean checkTabIsOpened(By tabLocator) {
+        try {
+        return new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.attributeContains(tabLocator, "class", "current"));
+
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     @Step("Проверить открытие страницы по url")

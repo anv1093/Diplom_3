@@ -15,7 +15,7 @@ public class MainConstructorTest {
 
     @DisplayName("Переход к разделу Начинки")
     @Test
-    public void switchTabFilling() throws InterruptedException {
+    public void switchTabFilling() {
 
         WebDriver driver = ext.getDriver();
 
@@ -23,13 +23,12 @@ public class MainConstructorTest {
 
         mainPage.openMainPage();
         mainPage.clickFillingTab();
-        assertTrue(true, "Вкладка Начинки открыта");
-
+        assertTrue(mainPage.isFillingTabSelected(), "Вкладка Начинки не открыта");
     }
 
     @DisplayName("Переход к разделу Соусы")
     @Test
-    public void switchTabSauces() throws InterruptedException {
+    public void switchTabSauces() {
 
         WebDriver driver = ext.getDriver();
 
@@ -37,14 +36,13 @@ public class MainConstructorTest {
 
         mainPage.openMainPage();
         mainPage.clickSauceTab();
-
-        assertTrue(true, "Вкладка соусы открыта");
+        assertTrue(mainPage.isSaucesTabSelected(), "Вкладка Соусы не открыта");
 
     }
 
     @DisplayName("Переход к разделу Булки")
     @Test
-    public void switchTabBuns() throws InterruptedException {
+    public void switchTabBuns() {
 
         WebDriver driver = ext.getDriver();
 
@@ -53,8 +51,7 @@ public class MainConstructorTest {
         mainPage.openMainPage();
         mainPage.clickSauceTab();
         mainPage.clickBunTab();
-
-        assertTrue(true, "Вкладка булки открыта");
+        assertTrue(mainPage.isBunsTabSelected(), "Вкладка Булки не открыта");
 
     }
 }
