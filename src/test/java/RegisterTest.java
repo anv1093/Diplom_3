@@ -1,0 +1,77 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.openqa.selenium.WebDriver;
+import pageobjects.LoginPage;
+import pageobjects.RegisterPage;
+import user.User;
+import user.UserApi;
+
+
+public class RegisterTest {
+
+    @RegisterExtension
+    private DriverExtension ext = new DriverExtension();
+
+    User user;
+    UserApi client;
+    private String token;
+
+    @DisplayName("Успешная регистрация")
+    @Test
+    void testRegistrationPositiveData() {
+
+        WebDriver driver = ext.getDriver();
+        user = User.random();
+        client = new UserApi();
+
+
+        RegisterPage registerPage = new RegisterPage(driver);
+        LoginPage loginPage = new LoginPage(driver);
+
+        registerPage.openRegisterPage();
+        registerPage.fillNameField(user.getName());
+        registerPage.fillEmailField(user.getEmail());
+        registerPage.fillPasswordField(user.getPassword());
+
+        registerPage.clickRegisterButton();
+        loginPage.checkLoginPageOpened();
+        loginPage.waitFormLoaded();
+    }
+
+    @DisplayName("Ошибка для некорректного пароля")
+    @ParameterizedTest
+    @ValueSource(strings = {"1", "123", "12345"})
+    void testPasswordLessThanRequired(String password) {
+
+        WebDriver driver = ext.getDriver();
+
+        user = User.random();
+        client = new UserApi();
+
+        RegisterPage registerPage = new RegisterPage(driver);
+
+        registerPage.openRegisterPage();
+        registerPage.waitFormLoaded();
+
+        registerPage.fillNameField(user.getName());
+        registerPage.fillEmailField(user.getEmail());
+        registerPage.fillPasswordField(password);
+
+        registerPage.clickRegisterButton();
+        registerPage.waitIncorrectPassMsg();
+    }
+
+    @AfterEach
+    public void dropUser(){
+        if(token == null) {
+            token = client.login(user);
+            if (token != null) {
+                client.delete(token);
+            }
+        }
+    }
+}
