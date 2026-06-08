@@ -38,11 +38,8 @@ public class RegisterTest {
         registerPage.fillPasswordField(user.getPassword());
 
         registerPage.clickRegisterButton();
-        Thread.sleep(1000);
-
         loginPage.checkLoginPageOpened();
-
-        token = client.login(user);
+        loginPage.waitFormLoaded();
     }
 
     @DisplayName("Ошибка для некорректного пароля")
@@ -55,7 +52,6 @@ public class RegisterTest {
         user = User.random();
         client = new UserApi();
 
-
         RegisterPage registerPage = new RegisterPage(driver);
 
         registerPage.openRegisterPage();
@@ -67,16 +63,15 @@ public class RegisterTest {
 
         registerPage.clickRegisterButton();
         registerPage.waitIncorrectPassMsg();
-        Thread.sleep(1000);
-
-        token = client.login(user);
-
     }
 
     @AfterEach
     public void dropUser(){
-        if(token != null) {
-            client.delete(token);
+        if(token == null) {
+            token = client.login(user);
+            if (token != null) {
+                client.delete(token);
+            }
         }
     }
 }

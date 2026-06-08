@@ -34,6 +34,8 @@ public class LoginPage {
     // Кнопка Восстановить пароль
     private final By recoverButton = By.xpath("//a[text()='Восстановить пароль']");
 
+    private final By formHeader = By.xpath("//h2[text()='Вход']");
+
 
     @Step("Заполнить поле email")
     public void fillEmailField(String input) {
@@ -66,6 +68,12 @@ public class LoginPage {
     public boolean checkLoginPageOpened() {
         return new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.urlToBe(loginPageUrl));
+    }
+
+    @Step("Дождаться загрузки содержимого страницы")
+    public boolean waitFormLoaded() {
+        return new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(formHeader)).isDisplayed();
     }
 
     @Step("Открыть страницу Регистрации")
