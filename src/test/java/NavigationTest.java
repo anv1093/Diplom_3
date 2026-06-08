@@ -1,18 +1,9 @@
-//Переход в личный кабинет
-//        Проверь переход по клику на «Личный кабинет».
-//Переход из личного кабинета в конструктор
-//        Проверь переход по клику на «Конструктор» и на логотип Stellar Burgers.
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import pageobjects.AccountProfilePage;
 import pageobjects.LoginPage;
 import pageobjects.MainPage;
@@ -66,7 +57,6 @@ public class NavigationTest {
         Thread.sleep(1000);
 
         mainPage.clickAccount();
-//        assertTrue(profilePage.checkProfilePageOpened());
         assertTrue(profilePage.checkProfileButtonIsVisible(), "Profile button is visible");
 
     }

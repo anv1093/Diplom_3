@@ -23,7 +23,6 @@ public class MainConstructorTest {
 
         mainPage.openMainPage();
         mainPage.clickFillingTab();
-//        Thread.sleep(1000);
         assertTrue(true, "Вкладка Начинки открыта");
 
     }
@@ -38,7 +37,6 @@ public class MainConstructorTest {
 
         mainPage.openMainPage();
         mainPage.clickSauceTab();
-//        Thread.sleep(1000);
 
         assertTrue(true, "Вкладка соусы открыта");
 
@@ -55,7 +53,6 @@ public class MainConstructorTest {
         mainPage.openMainPage();
         mainPage.clickSauceTab();
         mainPage.clickBunTab();
-//        Thread.sleep(1000);
 
         assertTrue(true, "Вкладка булки открыта");
 

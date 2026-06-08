@@ -4,8 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.openqa.selenium.WebDriver;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import pageobjects.*;
 import user.User;
 import user.UserApi;
@@ -13,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class LoginTest {
 
-    private static final Logger log = LoggerFactory.getLogger(RegisterTest.class);
     @RegisterExtension
     private DriverExtension ext = new DriverExtension();
 
@@ -110,7 +107,6 @@ public class LoginTest {
 
         WebDriver driver = ext.getDriver();
 
-        RegisterPage registerPage = new RegisterPage(driver);
         LoginPage loginPage = new LoginPage(driver);
         MainPage mainPage = new MainPage(driver);
         ForgotPasswordPage forgotPasswordPage = new ForgotPasswordPage(driver);
@@ -157,7 +153,6 @@ public class LoginTest {
         assertTrue(mainPage.checkMainPageOpened());
 
         mainPage.clickAccount();
-//        profilePage.checkProfilePageOpened();
         profilePage.waitFormLoaded();
         profilePage.clickExitButton();
 

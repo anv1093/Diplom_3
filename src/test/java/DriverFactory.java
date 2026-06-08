@@ -1,33 +1,3 @@
-//import io.github.bonigarcia.wdm.WebDriverManager;
-//import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.chrome.ChromeDriver;
-//import org.openqa.selenium.firefox.FirefoxDriver;
-//import org.openqa.selenium.firefox.FirefoxOptions;
-//
-//public class DriverFactory {
-//    private WebDriver driver;
-//
-//    public void setupDriver() {
-//        if ("firefox".equals(System.getProperty("browser"))) {
-//            setupFirefox();
-//        } else {
-//            setupChrome();
-//        }
-//    }
-//
-//    public void setupChrome() {
-//        WebDriverManager.chromedriver().setup();
-//        driver = new ChromeDriver();
-//    }
-//
-//    public void setupFirefox() {
-//        WebDriverManager.firefoxdriver().setup();
-//        driver = new FirefoxDriver();
-//    }
-//
-//    public WebDriver getDriver() {
-//        return driver;
-//    }
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -46,9 +16,6 @@ public class DriverFactory {
             } else {
                 setupChrome();
             }
-
-            // Selenide
-//        WebDriverRunner.setWebDriver(driver);
         }
 
         public void setupChrome() {

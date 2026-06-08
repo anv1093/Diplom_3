@@ -3,24 +3,16 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import pageobjects.LoginPage;
 import pageobjects.RegisterPage;
 import user.User;
 import user.UserApi;
 
-import java.time.Duration;
 
 public class RegisterTest {
 
-    private static final Logger log = LoggerFactory.getLogger(RegisterTest.class);
     @RegisterExtension
     private DriverExtension ext = new DriverExtension();
 
