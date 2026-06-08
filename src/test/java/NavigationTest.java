@@ -29,9 +29,9 @@ public class NavigationTest {
         token = client.create(user);
     }
 
-    @DisplayName("Проверь переход по клику на «Личный кабинет»")
+    @DisplayName("Переход по клику на «Личный кабинет»")
     @Test
-    void testNavigationAccountFromMain() throws InterruptedException {
+    void testNavigationAccountFromMain() {
 
         WebDriver driver = ext.getDriver();
 
@@ -40,6 +40,7 @@ public class NavigationTest {
         AccountProfilePage profilePage = new AccountProfilePage(driver);
 
         mainPage.openMainPage();
+        mainPage.checkMainPageOpened();
         mainPage.clickSignInButton();
 
         assertTrue(loginPage.checkLoginPageOpened());
@@ -48,22 +49,16 @@ public class NavigationTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(500);
-
-
-        mainPage.openMainPage();
+        mainPage.checkMainPageOpened();
         mainPage.waitconstructorText();
-
-        Thread.sleep(1000);
-
         mainPage.clickAccount();
         assertTrue(profilePage.checkProfileButtonIsVisible(), "Profile button is visible");
 
     }
 
-    @DisplayName("Проверь переход по клику на «Конструктор»")
+    @DisplayName("Переход по клику на «Конструктор»")
     @Test
-    void testNavigationConstructorFromAccount() throws InterruptedException {
+    void testNavigationConstructorFromAccount() {
 
         WebDriver driver = ext.getDriver();
 
@@ -81,7 +76,7 @@ public class NavigationTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
+        mainPage.checkMainPageOpened();
         mainPage.clickAccount();
 
 
@@ -92,9 +87,9 @@ public class NavigationTest {
         mainPage.waitconstructorText();
     }
 
-    @DisplayName("Проверь переход по клику на логотип Stellar Burgers")
+    @DisplayName("Переход по клику на логотип Stellar Burgers")
     @Test
-    void testNavigationLogoFromAccount() throws InterruptedException {
+    void testNavigationLogoFromAccount() {
 
         WebDriver driver = ext.getDriver();
 
@@ -111,10 +106,9 @@ public class NavigationTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
+        mainPage.checkMainPageOpened();
         mainPage.clickAccount();
         profilePage.waitFormLoaded();
-        Thread.sleep(1000);
         profilePage.clickLogoBurger();
 
         mainPage.checkMainPageOpened();

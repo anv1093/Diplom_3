@@ -42,28 +42,26 @@ public class MainPage {
         public void clickSignInButton() {
         WebElement element = driver.findElement(signInButton);
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
-        driver.findElement(signInButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(signInButton)).click();
     }
 
     @Step("Открыть вкладку Булки")
     public void clickBunTab() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(bunTab));
-        driver.findElement(bunTab).click();
+                .until(ExpectedConditions.elementToBeClickable(bunTab)).click();
     }
 
     @Step("Открыть вкладку Соусы")
     public void clickSauceTab() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(sauceTab));
-        driver.findElement(sauceTab).click();
+                .until(ExpectedConditions.elementToBeClickable(sauceTab)).click();
     }
 
     @Step("Открыть вкладку Начинки")
     public void clickFillingTab() {
         new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(fillingTab));
-        driver.findElement(fillingTab).click();
+                .until(ExpectedConditions.elementToBeClickable(fillingTab)).click();
     }
 
     @Step("Проверить, что вкладка Начинки активна")

@@ -7,12 +7,12 @@ public class DriverExtension implements BeforeEachCallback, AfterEachCallback {
     private DriverFactory factory = new DriverFactory();
 
     @Override
-    public void afterEach(ExtensionContext context) throws Exception {
+    public void afterEach(ExtensionContext context) {
         factory.getDriver().quit();
     }
 
     @Override
-    public void beforeEach(ExtensionContext context) throws Exception {
+    public void beforeEach(ExtensionContext context) {
         factory.initDriver();
     }
 

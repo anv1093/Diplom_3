@@ -22,6 +22,7 @@ public class MainConstructorTest {
         MainPage mainPage = new MainPage(driver);
 
         mainPage.openMainPage();
+        mainPage.checkMainPageOpened();
         mainPage.clickFillingTab();
         assertTrue(mainPage.isFillingTabSelected(), "Вкладка Начинки не открыта");
     }
@@ -35,6 +36,7 @@ public class MainConstructorTest {
         MainPage mainPage = new MainPage(driver);
 
         mainPage.openMainPage();
+        mainPage.checkMainPageOpened();
         mainPage.clickSauceTab();
         assertTrue(mainPage.isSaucesTabSelected(), "Вкладка Соусы не открыта");
 
@@ -49,7 +51,9 @@ public class MainConstructorTest {
         MainPage mainPage = new MainPage(driver);
 
         mainPage.openMainPage();
+        mainPage.checkMainPageOpened();
         mainPage.clickSauceTab();
+        assertTrue(mainPage.isSaucesTabSelected(), "Вкладка Соусы не открыта");
         mainPage.clickBunTab();
         assertTrue(mainPage.isBunsTabSelected(), "Вкладка Булки не открыта");
 

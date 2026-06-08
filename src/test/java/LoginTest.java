@@ -27,7 +27,7 @@ public class LoginTest {
 
     @DisplayName("Вход по кнопке Войти в аккаунт на главной")
     @Test
-    void testSignInAccountMainPage() throws InterruptedException {
+    void testSignInAccountMainPage() {
 
         WebDriver driver = ext.getDriver();
 
@@ -43,15 +43,13 @@ public class LoginTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
-
         assertTrue(mainPage.checkMainPageOpened());
 
     }
 
     @DisplayName("Вход через кнопку Личный кабинет")
     @Test
-    void testSignInAccountButtonMainPage() throws InterruptedException {
+    void testSignInAccountButtonMainPage() {
 
         WebDriver driver = ext.getDriver();
 
@@ -67,15 +65,13 @@ public class LoginTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
-
         assertTrue(mainPage.checkMainPageOpened());
 
     }
 
     @DisplayName("Вход через кнопку в форме регистрации")
     @Test
-    void testSignInRegistrationForm() throws InterruptedException {
+    void testSignInRegistrationForm() {
 
         WebDriver driver = ext.getDriver();
 
@@ -95,7 +91,6 @@ public class LoginTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
 
         assertTrue(mainPage.checkMainPageOpened());
 
@@ -103,7 +98,7 @@ public class LoginTest {
 
     @DisplayName("Вход через кнопку в форме восстановления пароля")
     @Test
-    void testSignInForgotPasswordForm() throws InterruptedException {
+    void testSignInForgotPasswordForm() {
 
         WebDriver driver = ext.getDriver();
 
@@ -116,6 +111,7 @@ public class LoginTest {
         assertTrue(forgotPasswordPage.checkForgotPageOpened());
 
         forgotPasswordPage.waitFormLoaded();
+
         forgotPasswordPage.clickSignInButton();
 
         assertTrue(loginPage.checkLoginPageOpened());
@@ -124,7 +120,6 @@ public class LoginTest {
         loginPage.fillPasswordField(user.getPassword());
 
         loginPage.clickSignInButton();
-        Thread.sleep(1000);
 
         assertTrue(mainPage.checkMainPageOpened());
 
@@ -132,7 +127,7 @@ public class LoginTest {
 
     @DisplayName("Ввыход по кнопке «Выйти» в личном кабинете")
     @Test
-    void testSignOutFromProfilePage() throws InterruptedException {
+    void testSignOutFromProfilePage() {
 
         WebDriver driver = ext.getDriver();
 

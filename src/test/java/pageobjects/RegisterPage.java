@@ -60,15 +60,18 @@ public class RegisterPage {
 
     @Step("Нажать кнопку Зарегистрироваться")// Нажать кнопку Зарегистрироваться
     public void clickRegisterButton() {
-        driver.findElement(registerButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(registerButton)).click();
     }
 
     @Step("Нажать кнопку Войти")//
     public void clickSignInButton() {
         WebElement element = driver.findElement(signInButton);
         ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
-        driver.findElement(signInButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.elementToBeClickable(signInButton)).click();
     }
+
     @Step("Дождаться появления текста Некорректный пароль")
     public WebElement waitIncorrectPassMsg() {
         return new WebDriverWait(driver, Duration.ofSeconds(10))

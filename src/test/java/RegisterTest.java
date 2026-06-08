@@ -22,7 +22,7 @@ public class RegisterTest {
 
     @DisplayName("Успешная регистрация")
     @Test
-    void testRegistrationPositiveData() throws InterruptedException {
+    void testRegistrationPositiveData() {
 
         WebDriver driver = ext.getDriver();
         user = User.random();
@@ -45,7 +45,7 @@ public class RegisterTest {
     @DisplayName("Ошибка для некорректного пароля")
     @ParameterizedTest
     @ValueSource(strings = {"1", "123", "12345"})
-    void testPasswordLessThanRequired(String password) throws InterruptedException {
+    void testPasswordLessThanRequired(String password) {
 
         WebDriver driver = ext.getDriver();
 
